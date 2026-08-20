@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BusGo - Bus Booking System</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+/* Header */
+
+header {
+    background: #1259c3;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Hero */
+
+.hero {
+    background: linear-gradient(135deg, #1259c3, #00a8e8);
+    color: white;
+    text-align: center;
+    padding: 70px 20px 130px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+}
+
+/* Search Box */
+
+.search-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: -70px auto 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    position: relative;
+}
+
+.search-container h2 {
+    color: #1259c3;
+    margin-bottom: 25px;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    height: 45px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+.search-btn {
+    height: 45px;
+    padding: 0 22px;
+    background: #ff7a00;
+    color: white;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.search-btn:hover {
+    background: #e66900;
+}
+
+/* Results */
+
+.results {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.results h2 {
+    color: #1259c3;
+    margin-bottom: 10px;
+}
+
+#message {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.bus-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+    gap: 20px;
+    align-items: center;
+}
+
+.bus-name {
+    font-size: 19px;
+    font-weight: bold;
+    color: #1259c3;
+}
+
+.bus-type {
+    color: #777;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.time {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.small-text {
+    color: #777;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.price {
+    color: #159447;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.book-btn {
+    background: #1259c3;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.book-btn:hover {
+    background: #0d4394;
+}
+
+/* Booking Form */
+
+.booking-section {
+    width: 90%;
+    max-width: 850px;
+    margin: 50px auto;
+    display: none;
+}
+
+.booking-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.booking-box h2 {
+    color: #1259c3;
+    margin-bottom: 10px;
+}
+
+.selected-bus {
+    background: #eef5ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    color: #1259c3;
+    font-weight: bold;
+}
+
+.booking-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.full-width {
+    grid-column: 1 / 3;
+}
+
+.confirm-btn {
+    background: #159447;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.confirm-btn:hover {
+    background: #107837;
+}
+
+/* My Bookings */
+
+.bookings {
+    width: 90%;
+    max-width: 1100px;
+    margin: 60px auto;
+}
+
+.bookings h2 {
+    color: #1259c3;
+    margin-bottom: 20px;
+}
+
+.booking-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.booking-card h3 {
+    color: #1259c3;
+    margin-bottom: 8px;
+}
+
+.booking-card p {
+    color: #666;
+    margin: 4px 0;
+}
+
+.cancel-btn {
+    background: #dc3545;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.cancel-btn:hover {
+    background: #b52a37;
+}
+
+/* Footer */
+
+footer {
+    background: #123b69;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    margin-bottom: 8px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bus-card {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .bus-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .booking-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .cancel-btn {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        🚌 BusGo
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#results">Search Buses</a>
+        <a href="#myBookings">My Bookings</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Book Your Bus Ticket Easily</h1>
+
+    <p>
+        Search buses, choose your journey and book your seat.
+    </p>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<div class="search-container">
+
+    <h2>🔍 Search Buses</h2>
+
+    <form id="searchForm" class="search-form">
+
+        <div class="form-group">
+
+            <label>From</label>
+
+            <select id="from" required>
+
+                <option value="">Select City</option>
+
+                <option>Hyderabad</option>
+
+                <option>Vijayawada</option>
+
+                <option>Visakhapatnam</option>
+
+                <option>Bengaluru</option>
+
+                <option>Chennai</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>To</label>
+
+            <select id="to" required>
+
+                <option value="">Select City</option>
+
+                <option>Hyderabad</option>
+
+                <option>Vijayawada</option>
+
+                <option>Visakhapatnam</option>
+
+                <option>Bengaluru</option>
+
+                <option>Chennai</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Journey Date</label>
+
+            <input type="date" id="date" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Passengers</label>
+
+            <select id="passengers">
+
+                <option value="1">1 Passenger</option>
+
+                <option value="2">2 Passengers</option>
+
+                <option value="3">3 Passengers</option>
+
+                <option value="4">4 Passengers</option>
+
+                <option value="5">5 Passengers</option>
+
+            </select>
+
+        </div>
+
+
+        <button class="search-btn" type="submit">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- BUS RESULTS -->
+
+<section class="results" id="results">
+
+    <h2>Available Buses</h2>
+
+    <p id="message">
+        Enter your journey details and search for buses.
+    </p>
+
+    <div id="busList"></div>
+
+</section>
+
+
+<!-- BOOKING -->
+
+<section class="booking-section" id="bookingSection">
+
+    <div class="booking-box">
+
+        <h2>🎫 Passenger Details</h2>
+
+        <div class="selected-bus" id="selectedBus"></div>
+
+
+        <form id="bookingForm" class="booking-form">
+
+            <div class="form-group">
+
+                <label>Passenger Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter full name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter 10 digit number"
+                    maxlength="10"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Boarding Point</label>
+
+                <select id="boarding" required>
+
+                    <option value="">
+                        Select Boarding Point
+                    </option>
+
+                    <option>Main Bus Station</option>
+
+                    <option>Railway Station</option>
+
+                    <option>City Center</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group full-width">
+
+                <button class="confirm-btn" type="submit">
+
+                    Confirm Booking
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- MY BOOKINGS -->
+
+<section class="bookings" id="myBookings">
+
+    <h2>📋 My Bookings</h2>
+
+    <div id="bookingList">
+
+        <p>No bookings yet.</p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>🚌 BusGo</h3>
+
+    <p>Easy booking. Comfortable journey.</p>
+
+    <br>
+
+    <small>
+        © 2026 BusGo Bus Booking System
+    </small>
+
+</footer>
+
+
+<script>
+
+/* ===================================
+   BUS DATA
+=================================== */
+
+const buses = [
+
+    {
+        name: "Orange Travels",
+        type: "AC Sleeper",
+        departure: "09:00 AM",
+        arrival: "05:30 PM",
+        duration: "8h 30m",
+        price: 899,
+        seats: 18
+    },
+
+    {
+        name: "SRS Travels",
+        type: "AC Seater",
+        departure: "10:30 AM",
+        arrival: "07:00 PM",
+        duration: "8h 30m",
+        price: 749,
+        seats: 25
+    },
+
+    {
+        name: "Morning Star",
+        type: "Non-AC Seater",
+        departure: "07:00 AM",
+        arrival: "03:30 PM",
+        duration: "8h 30m",
+        price: 599,
+        seats: 32
+    },
+
+    {
+        name: "VRL Travels",
+        type: "AC Sleeper",
+        departure: "08:30 PM",
+        arrival: "05:00 AM",
+        duration: "8h 30m",
+        price: 999,
+        seats: 12
+    }
+
+];
+
+
+/* ===================================
+   VARIABLES
+=================================== */
+
+let selectedBus = null;
+
+let bookings = [];
+
+
+/* ===================================
+   SET MINIMUM DATE
+=================================== */
+
+const today = new Date();
+
+const dateString =
+    today.getFullYear() +
+    "-" +
+    String(today.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(today.getDate()).padStart(2, "0");
+
+document.getElementById("date").min = dateString;
+
+
+/* ===================================
+   SEARCH FORM
+=================================== */
+
+document
+.getElementById("searchForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const from =
+        document.getElementById("from").value;
+
+    const to =
+        document.getElementById("to").value;
+
+    const date =
+        document.getElementById("date").value;
+
+    if (from === to) {
+
+        alert("From and To cities cannot be the same.");
+
+        return;
+    }
+
+    showBuses(from, to, date);
+
+});
+
+
+/* ===================================
+   SHOW BUSES
+=================================== */
+
+function showBuses(from, to, date) {
+
+    const busList =
+        document.getElementById("busList");
+
+    const message =
+        document.getElementById("message");
+
+    busList.innerHTML = "";
+
+    message.innerText =
+        "Buses available from " +
+        from +
+        " to " +
+        to +
+        " on " +
+        date;
+
+
+    buses.forEach(function(bus, index) {
+
+        const card =
+            document.createElement("div");
+
+        card.className = "bus-card";
+
+        card.innerHTML = `
+
+            <div>
+
+                <div class="bus-name">
+                    ${bus.name}
+                </div>
+
+                <div class="bus-type">
+                    ${bus.type}
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="time">
+                    ${bus.departure}
+                </div>
+
+                <div class="small-text">
+                    Departure
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="time">
+                    ${bus.arrival}
+                </div>
+
+                <div class="small-text">
+                    Arrival
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="price">
+                    ₹${bus.price}
+                </div>
+
+                <div class="small-text">
+                    ${bus.seats} seats available
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <button
+                    class="book-btn"
+                    onclick="selectBus(${index})">
+
+                    Book Now
+
+                </button>
+
+            </div>
+
+        `;
+
+        busList.appendChild(card);
+
+    });
+
+}
+
+
+/* ===================================
+   SELECT BUS
+=================================== */
+
+function selectBus(index) {
+
+    selectedBus = buses[index];
+
+    const bookingSection =
+        document.getElementById("bookingSection");
+
+    const selectedBusElement =
+        document.getElementById("selectedBus");
+
+
+    selectedBusElement.innerText =
+        selectedBus.name +
+        " | " +
+        selectedBus.type +
+        " | " +
+        selectedBus.departure +
+        " → " +
+        selectedBus.arrival +
+        " | ₹" +
+        selectedBus.price;
+
+
+    bookingSection.style.display = "block";
+
+
+    bookingSection.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* ===================================
+   BOOKING FORM
+=================================== */
+
+document
+.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    if (!selectedBus) {
+
+        alert("Please select a bus first.");
+
+        return;
+    }
+
+
+    const name =
+        document.getElementById("name").value;
+
+    const phone =
+        document.getElementById("phone").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const boarding =
+        document.getElementById("boarding").value;
+
+    const from =
+        document.getElementById("from").value;
+
+    const to =
+        document.getElementById("to").value;
+
+    const date =
+        document.getElementById("date").value;
+
+    const passengers =
+        Number(
+            document.getElementById("passengers").value
+        );
+
+
+    /* Validate phone */
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+
+        alert(
+            "Please enter a valid 10 digit phone number."
+        );
+
+        return;
+    }
+
+
+    /* Create booking */
+
+    const booking = {
+
+        id: Date.now(),
+
+        name: name,
+
+        phone: phone,
+
+        email: email,
+
+        boarding: boarding,
+
+        bus: selectedBus.name,
+
+        from: from,
+
+        to: to,
+
+        date: date,
+
+        passengers: passengers,
+
+        total:
+            selectedBus.price * passengers
+
+    };
+
+
+    bookings.push(booking);
+
+
+    displayBookings();
+
+
+    alert(
+        "🎉 Booking confirmed successfully!"
+    );
+
+
+    document
+    .getElementById("bookingForm")
+    .reset();
+
+
+    document.getElementById(
+        "bookingSection"
+    ).style.display = "none";
+
+
+    selectedBus = null;
+
+
+    document
+    .getElementById("myBookings")
+    .scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+/* ===================================
+   DISPLAY BOOKINGS
+=================================== */
+
+function displayBookings() {
+
+    const bookingList =
+        document.getElementById("bookingList");
+
+    bookingList.innerHTML = "";
+
+
+    if (bookings.length === 0) {
+
+        bookingList.innerHTML =
+            "<p>No bookings yet.</p>";
+
+        return;
+    }
+
+
+    bookings.forEach(function(booking) {
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "booking-card";
+
+
+        card.innerHTML = `
+
+            <div>
+
+                <h3>
+                    🚌 ${booking.bus}
+                </h3>
+
+                <p>
+                    <strong>Passenger:</strong>
+                    ${booking.name}
+                </p>
+
+                <p>
+                    <strong>Route:</strong>
+                    ${booking.from}
+                    →
+                    ${booking.to}
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    ${booking.date}
+                </p>
+
+                <p>
+                    <strong>Boarding:</strong>
+                    ${booking.boarding}
+                </p>
+
+                <p>
+                    <strong>Passengers:</strong>
+                    ${booking.passengers}
+                </p>
+
+                <p>
+                    <strong>Total Fare:</strong>
+                    ₹${booking.total}
+                </p>
+
+            </div>
+
+
+            <button
+                class="cancel-btn"
+                onclick="cancelBooking(${booking.id})">
+
+                Cancel Booking
+
+            </button>
+
+        `;
+
+
+        bookingList.appendChild(card);
+
+    });
+
+}
+
+
+/* ===================================
+   CANCEL BOOKING
+=================================== */
+
+function cancelBooking(id) {
+
+    const confirmCancel =
+        confirm(
+            "Are you sure you want to cancel this booking?"
+        );
+
+
+    if (!confirmCancel) {
+
+        return;
+    }
+
+
+    bookings =
+        bookings.filter(function(booking) {
+
+            return booking.id !== id;
+
+        });
+
+
+    displayBookings();
+
+
+    alert(
+        "Booking cancelled successfully."
+    );
+
+}
+
+</script>
+
+</body>
+</html>
